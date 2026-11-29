@@ -39,6 +39,18 @@ const BOX_LOGO: Partial<Record<PartnerKey, string>> = {
   zenit: boxZenitLogo,
 };
 
+const CLUB_KIND: Partial<Record<PartnerKey, string>> = {
+  zenit: "футбольного клуба",
+  khl: "хоккейного клуба",
+};
+
+function channelLine(mark: PartnerKey | null, partner: string | null | undefined) {
+  const name = partner?.trim() ?? ""
+  const quoted = name ? (/[«»]/.test(name) ? name : `«${name}»`) : ""
+  const kind = mark ? CLUB_KIND[mark] ?? "" : ""
+  return [kind, quoted].filter(Boolean).join(" ")
+}
+
 function partnerArt(mark: PartnerKey | null, logos: Partial<Record<PartnerKey, string>>) {
   if (!mark) return { src: null as string | null, kind: "" }
   const dedicated = logos[mark]
@@ -53,6 +65,7 @@ type PartnerGiftProps = {
   title: string;
   partnerName?: string | null;
   partnerGen?: string | null;
+  partnerTitle?: string | null;
   mark?: PartnerKey | null;
   image?: string | null;
   resultsLabel: string;
@@ -77,6 +90,7 @@ function PartnerGift({
   title,
   partnerName,
   partnerGen,
+  partnerTitle,
   mark = null,
   image,
   resultsLabel,
@@ -98,6 +112,7 @@ function PartnerGift({
   const showSecretPrize = !confirmed;
   const club = partnerGen?.trim() || partnerName?.trim() || ""
   const from = club ? `Подарок от ${club}` : "Подарок от партнера"
+  const channel = channelLine(mark, partnerTitle)
 
   const close = () => {
     if (closing) return;
@@ -223,11 +238,15 @@ function PartnerGift({
           <div className="secret__copy">
             <h1 className="secret__title">
               Подпишитесь на канал
-              <br />
-              клуба-партнера
+              {channel && (
+                <>
+                  <br />
+                  {formatNbsp(channel)}
+                </>
+              )}
             </h1>
             <p className="secret__text">
-              {partnerSubscribeCopy(partnerName ?? null)}
+              {partnerSubscribeCopy()}
             </p>          </div>
         </div>
       )}

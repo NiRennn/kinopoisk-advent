@@ -12,9 +12,9 @@ import PastDay from "../PastDay/PastDay"
 import Result, { type ResultOutcome } from "../Result/Result"
 import Button from "../Button/Button"
 import { ApiError } from "../../api/client"
-import { checkPartner, getDay, joinDay, submitWinnerForm } from "../../api/advent"
+import { checkPartner, getDay, joinDay, openApp, submitWinnerForm } from "../../api/advent"
 import type { Day, WinnerForm } from "../../api/types"
-import { getAdventSession, prepareDay, type AdventPhase } from "../../advent/session"
+import { getAdventSession, prepareDay, presentCode, setAdventSession, type AdventPhase } from "../../advent/session"
 import { cellView, partnerKey, partnerLabel } from "../../advent/cells"
 import { dayOf, resultsLabel } from "../../advent/format"
 import { formatNbsp } from "../../utils/typography"
@@ -101,6 +101,10 @@ function openTelegram(url: string) {
   else window.open(url, "_blank", "noopener")
 }
 
+function joinedDays(list: Day[]) {
+  return list.filter((item) => item.participated || item.status === "joined").length
+}
+
 function Game() {
   const navigate = useNavigate()
   const initial = getAdventSession()
@@ -108,7 +112,7 @@ function Game() {
   const [days, setDays] = useState<Day[]>(initial?.days ?? [])
   const [modal, setModal] = useState<Modal>(null)
   const [botUrl] = useState(initial?.botUrl ?? "")
-  const [trialCode] = useState<string | null>(initial?.trialCode ?? null)
+  const [trialCode, setTrialCode] = useState<string | null>(initial?.trialCode ?? null)
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [revealGrid, setRevealGrid] = useState(false)
   const [showHint, setShowHint] = useState(false)
@@ -124,6 +128,7 @@ function Game() {
   const logoRef = useRef<HTMLImageElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
   const revealed = useRef(false)
+  const shareAfterClose = useRef(false)
   const [cellsReady, setCellsReady] = useState(false)
 
   const mergeDay = (day: Day) => {
@@ -208,12 +213,30 @@ function Game() {
   }
 
   const participate = async (day: Day) => {
+    const finish = async (next: Day) => {
+      const count = joinedDays(days.map((item) => (item.date === next.date ? next : item)))
+      if (count !== 2) return
+      let code = trialCode
+      if (!code && liveRef.current) {
+        try {
+          const data = await openApp()
+          code = presentCode(data.trial?.code)
+        } catch {
+          code = null
+        }
+      }
+      if (!code) return
+      setTrialCode(code)
+      const session = getAdventSession()
+      if (session) setAdventSession({ ...session, trialCode: code })
+      shareAfterClose.current = true
+    }
     if (!liveRef.current) {
-      mergeDay(joinMockDay(day))
+      await finish(mergeDay(joinMockDay(day)))
       return
     }
     try {
-      mergeDay(await joinDay(day.date))
+      await finish(mergeDay(await joinDay(day.date)))
     } catch (reason) {
       if (reason instanceof ApiError && reason.code === "day_closed") {
         const fresh = mergeDay(await getDay(day.date))
@@ -279,6 +302,15 @@ function Game() {
       if (!revealed.current) gsap.set(cells, { autoAlpha: 0, y: 16, scale: 0.94 })
     }
   }, [phase, revealGrid, showOnboarding, modal, days.length])
+
+  useEffect(() => {
+    if (!shareAfterClose.current || modal || showOnboarding || !trialCode) return
+    const timer = window.setTimeout(() => {
+      shareAfterClose.current = false
+      setShowShare(true)
+    }, 1000)
+    return () => window.clearTimeout(timer)
+  }, [modal, showOnboarding, trialCode])
 
   const day = modal?.day
   const outcome = day ? outcomeOf(day.result) : null
@@ -452,6 +484,7 @@ function Game() {
           title={day.prize?.title || "Клубный мерч!"}
           partnerName={partnerLabel(day)}
           partnerGen={day.prize?.partner_gen}
+          partnerTitle={day.prize?.partner}
           mark={partnerKey(day)}
           image={day.prize?.image}
           resultsLabel={label}

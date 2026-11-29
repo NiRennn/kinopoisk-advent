@@ -181,9 +181,9 @@ export function partnerOfferCopy(title: string, iso: string | null) {
 //   const club = partner ? ` ${partner}` : ""
 //   return formatNbsp(`Подпишитесь на канал клуба-партнёра ${club}. После подписки можно сразу проверить выполнение условия.`)
 // }
-export function partnerSubscribeCopy(partner: string | null) {
-  const club = partner ? ` ${partner}` : ""
+export function partnerSubscribeCopy() {
+
   return formatNbsp(
-    `Подпишитесь на канал клуба-партнёра${club}. После подписки можно сразу проверить выполнение условия.`,
+    `Подпишитесь на канал клуба-партнёра. После подписки можно сразу проверить выполнение условия.`,
   )
 }
