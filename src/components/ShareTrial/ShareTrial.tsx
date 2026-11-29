@@ -3,14 +3,13 @@ import { useTelegramBackButton } from "../../utils/telegramBack"
 import { createPortal } from "react-dom"
 import "./ShareTrial.scss"
 import Button from "../Button/Button"
-import bolt from "../../assets/icons/bolt.svg"
 import copy from "../../assets/icons/copy.svg"
 import cross from "../../assets/icons/cross.svg"
+import books from "../../assets/images/books.png"
 import { formatNbsp } from "../../utils/typography"
 
-const TRIAL_TEXT = formatNbsp(
-  "Спасибо, что ты уже с нами! А этот триал — для кого-то из твоих близких, с кем будет классно смотреть спорт в новом году",
-)
+const TRIAL_TITLE = "Спасибо, что вы с нами!"
+const TRIAL_TEXT = formatNbsp("Дарим 45 дней мультиподписки Яндекс Плюс бесплатно для близких")
 
 type ShareTrialProps = {
   code: string
@@ -18,7 +17,7 @@ type ShareTrialProps = {
 }
 
 function shareTrial(code: string) {
-  const text = `Триал для близкого\n${TRIAL_TEXT}\n${code}`
+  const text = `${TRIAL_TITLE}\n${TRIAL_TEXT}\n${code}`
   const link = `https://t.me/share/url?text=${encodeURIComponent(text)}`
   const tg = window.Telegram?.WebApp
   if (typeof tg?.openTelegramLink === "function") tg.openTelegramLink(link)
@@ -63,17 +62,20 @@ function ShareTrial({ code, onClose }: ShareTrialProps) {
           <img src={cross} alt="" />
         </button>
         <div className="share__body">
-          <img className="share__bolt" src={bolt} alt="" />
-          <h2>Триал для близкого</h2>
+          <img className="share__books" src={books} alt="" />
+          <h2>{TRIAL_TITLE}</h2>
           <p>{TRIAL_TEXT}</p>
         </div>
-        <div className="share__code">
-          <span>{copied ? "Скопировано" : code}</span>
-          <button type="button" aria-label="Скопировать код" onClick={copyCode}>
-            <img src={copy} alt="" />
-          </button>
+        <div className="share__offer">
+          <div className="share__code">
+            <span>{copied ? "Скопировано" : code}</span>
+            <button type="button" aria-label="Скопировать код" onClick={copyCode}>
+              <img src={copy} alt="" />
+            </button>
+          </div>
+          <p className="share__note">{formatNbsp("только для новых пользователей")}</p>
         </div>
-        <Button onClick={() => shareTrial(code)}>Поделиться триалом</Button>
+        <Button onClick={() => shareTrial(code)}>Поделиться с близкими</Button>
       </div>
     </div>,
     document.body,

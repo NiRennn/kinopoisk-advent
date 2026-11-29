@@ -27,6 +27,7 @@ import share from '../../assets/icons/share.svg'
 import ShareTrial from "../ShareTrial/ShareTrial"
 
 const SEEN_KEY = "kp-advent-seen-results"
+const TRIAL_TIP_KEY = "kp-advent-trial-tip"
 // const ONBOARDING_KEY = "kp-advent-onboarding"
 
 type Modal =
@@ -117,6 +118,7 @@ function Game() {
   const [revealGrid, setRevealGrid] = useState(false)
   const [showHint, setShowHint] = useState(false)
   const [showShare, setShowShare] = useState(false)
+  const [showTrialTip, setShowTrialTip] = useState(false)
   const openedToday = useRef(false)
   const introduced = useRef(false)
   const liveRef = useRef(initial?.live ?? false)
@@ -312,6 +314,13 @@ function Game() {
     return () => window.clearTimeout(timer)
   }, [modal, showOnboarding, trialCode])
 
+  useEffect(() => {
+    if (!showTrialTip) return
+    const close = () => setShowTrialTip(false)
+    document.addEventListener("pointerdown", close, true)
+    return () => document.removeEventListener("pointerdown", close, true)
+  }, [showTrialTip])
+
   const day = modal?.day
   const outcome = day ? outcomeOf(day.result) : null
   const label = day ? resultsLabel(day.results_at, day.result) : ""
@@ -401,16 +410,46 @@ function Game() {
               <span className="game__blur-tip-text">{formatNbsp("Нажимайте на кубики льда каждый день, чтобы увидеть приз, который будет разыгрываться сегодня")}</span>
             </div>
             {trialCode && (
-              <button type="button" className="game__blur-share-btn" aria-label="Поделиться" onClick={() => setShowShare(true)}>
-                <img src={share} alt="" className="game__blur-share-btn-img" />
-              </button>
+              <span className="game__share">
+                {showTrialTip && (
+                  <button type="button" className="game__trial-tip" onClick={() => setShowTrialTip(false)}>
+                    <img src={bubble} alt="" className="game__trial-tip-bubble" />
+                    <span className="game__trial-tip-text">
+                      Ваш промокод
+                      <br />
+                      на Яндекс Плюс
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="game__blur-share-btn"
+                  aria-label="Поделиться"
+                  onClick={() => {
+                    setShowTrialTip(false)
+                    setShowShare(true)
+                  }}
+                >
+                  <img src={share} alt="" className="game__blur-share-btn-img" />
+                </button>
+              </span>
             )}
           </div>
 
         </div>
       )}
 
-      {showShare && trialCode && <ShareTrial code={trialCode} onClose={() => setShowShare(false)} />}
+      {showShare && trialCode && (
+        <ShareTrial
+          code={trialCode}
+          onClose={() => {
+            setShowShare(false)
+            if (localStorage.getItem(TRIAL_TIP_KEY)) return
+            localStorage.setItem(TRIAL_TIP_KEY, "1")
+            setShowTrialTip(true)
+          }}
+        />
+      )}
 
       {phase === "auth" && (
         <div className="game__gate">
