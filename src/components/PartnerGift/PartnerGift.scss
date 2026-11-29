@@ -4,25 +4,37 @@
   aspect-ratio: 1;
 }
 
-.partner__hero .secret__prize {
+.partner__hero .secret__prize,
+.partner__box {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
+.partner__hero--box {
+  width: min(188px, 62%);
+}
+
 .partner__badge {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 62px;
-  height: 62px;
+  right: -15px;
+  bottom: -15px;
+  width: 104px;
+  height: 104px;
+  // height: auto;
   border-radius: 50%;
-  background: url("../../assets/images/cells/ice-zenit.png") 100% 100% / 430% no-repeat;
 }
 
 .partner__badge--photo {
   background-position: center;
   background-size: cover;
+}
+
+.partner__badge--logo {
+  border-radius: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .partner__from {
@@ -38,13 +50,18 @@
   width: 124px;
   height: 124px;
   border-radius: 50%;
-  background: url("../../assets/images/cells/ice-zenit.png") 100% 100% / 430% no-repeat;
   flex: none;
 }
 
 .partner__mark--photo {
   background-position: center;
   background-size: cover;
+}
+
+.partner__mark--logo {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .partner__check {

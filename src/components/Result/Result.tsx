@@ -39,7 +39,7 @@ const FAIL_TITLES: Record<Exclude<ResultOutcome, "win">, string[]> = {
 
 const FAIL_LEAD: Record<Exclude<ResultOutcome, "win">, string> = {
   lose: formatNbsp("Сегодня удача улыбнулась кому-то другому. Но этот день тоже может подарить эмоции — вот одна из самых ярких историй этого спортивного года."),
-  missed: formatNbsp("Прием заявок на этот день завершен. Зато впереди еще новые подарки!"),
+  missed: formatNbsp("Прием заявок уже завершен. Зато впереди еще новые подарки!"),
 };
 
 function Result({

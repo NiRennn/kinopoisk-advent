@@ -31,7 +31,7 @@ const PARTNER_DAY: Record<number, PartnerKey> = {
 
 export function partnerKey(day: Day): PartnerKey | null {
   if (day.kind !== "partner") return null
-  const title = `${day.partner?.title ?? ""} ${day.prize?.title ?? ""}`.toLowerCase()
+  const title = `${day.partner?.title ?? ""} ${day.prize?.partner ?? ""} ${day.prize?.title ?? ""}`.toLowerCase()
   if (title.includes("зенит") || title.includes("zenit")) return "zenit"
   if (title.includes("кхл") || title.includes("khl")) return "khl"
   if (title.includes("роскосмос") || title.includes("space") || title.includes("ruspace")) return "ruspace"

@@ -6,6 +6,8 @@ import "./PartnerGift.scss";
 import Button from "../Button/Button";
 import logo from "../../assets/icons/kinopoisk.svg";
 import iceZenit from "../../assets/images/cells/ice-zenit.png";
+import subZenit from "../../assets/images/sub-zenit.png";
+import boxZenitLogo from "../../assets/images/box-zenit-logo.png";
 import station from "../../assets/images/cells/ice-yandex1.png";
 import cellRfc from "../../assets/images/cells/cell-rfc1.png";
 import cellKhl from "../../assets/images/cells/cell-khl1.png";
@@ -28,6 +30,22 @@ const MARK: Record<Exclude<PartnerKey, "zenit">, string> = {
   ruspace: cellRuspace,
   vtb: cellVtb
 };
+
+const SUB_LOGO: Partial<Record<PartnerKey, string>> = {
+  zenit: subZenit,
+};
+
+const BOX_LOGO: Partial<Record<PartnerKey, string>> = {
+  zenit: boxZenitLogo,
+};
+
+function partnerArt(mark: PartnerKey | null, logos: Partial<Record<PartnerKey, string>>) {
+  if (!mark) return { src: null as string | null, kind: "" }
+  const dedicated = logos[mark]
+  if (dedicated) return { src: dedicated, kind: "logo" }
+  if (mark !== "zenit") return { src: MARK[mark], kind: "photo" }
+  return { src: null, kind: "" }
+}
 
 type PartnerGiftProps = {
   joined: boolean;
@@ -124,7 +142,8 @@ function PartnerGift({
 
   // const gift = step === "gift";
   const gift = !requiresSubscription || confirmed || step === "gift";
-  const markPhoto = mark && mark !== "zenit" ? MARK[mark] : null;
+  const subLogo = partnerArt(mark, SUB_LOGO);
+  const boxLogo = partnerArt(mark, BOX_LOGO);
 
   return createPortal(
     <div
@@ -170,15 +189,15 @@ function PartnerGift({
         </div>
       ) : gift ? (
         <div className="secret__body">
-          <div className="partner__hero">
+          <div className={`partner__hero${showSecretPrize ? " partner__hero--box" : ""}`}>
             <img
-              className="secret__prize"
+              className={showSecretPrize ? "partner__box" : "secret__prize"}
               src={showSecretPrize ? secretBox : prizePicture(title, image, mark)}
               alt=""
-            />            {mark && (
+            />            {boxLogo.src && (
               <div
-                className={`partner__badge${markPhoto ? " partner__badge--photo" : ""}`}
-                style={markPhoto ? { backgroundImage: `url("${markPhoto}")` } : undefined}
+                className={`partner__badge partner__badge--${boxLogo.kind}`}
+                style={{ backgroundImage: `url("${boxLogo.src}")` }}
               />
             )}
           </div>
@@ -195,10 +214,10 @@ function PartnerGift({
         </div>
       ) : (
         <div className="secret__body">
-          {mark && (
+          {subLogo.src && (
             <div
-              className={`partner__mark${markPhoto ? " partner__mark--photo" : ""}`}
-              style={markPhoto ? { backgroundImage: `url("${markPhoto}")` } : undefined}
+              className={`partner__mark partner__mark--${subLogo.kind}`}
+              style={{ backgroundImage: `url("${subLogo.src}")` }}
             />
           )}
           <div className="secret__copy">
