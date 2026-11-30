@@ -387,7 +387,7 @@ function Game() {
                     <span className={`game__hint${hintMirror ? " game__hint--mirror" : ""}${showHint ? " game__hint--in" : ""}`} aria-hidden={!showHint}>
                       <img src={bubble} alt="" className="game__hint-bubble" />
                       <span className="game__hint-text">
-                        Нажмите чтобы узнать,
+                        Нажмите, чтобы узнать,
                         <br />
                         что выпало сегодня!
                       </span>
