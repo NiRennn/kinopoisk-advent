@@ -7,8 +7,9 @@ import logo from "../../assets/icons/kinopoisk.svg";
 import station from "../../assets/images/cells/ice-yandex1.png";
 import phone from "../../assets/images/cells/ice-iphone1.png";
 import hlop from "../../assets/icons/hlop.svg";
-import { alreadyCopy, joinedCopy, prizeCase, resultsDraw } from "../../advent/format";
+import { alreadyCopy, joinedCopy, prizeCase } from "../../advent/format";
 import { formatNbsp } from "../../utils/typography";
+import secretBox from "../../assets/images/cells/ice-prize1.png";
 
 type SecretGiftProps = {
   joined: boolean;
@@ -23,14 +24,12 @@ type SecretGiftProps = {
   onClose: () => void;
 };
 
-function SecretGift({ joined, title, titleAcc, titleGen, image, resultsLabel, resultsAt, onJoin, onClose }: SecretGiftProps) {
+function SecretGift({ joined, title, titleGen, image, resultsLabel, resultsAt, onJoin, onClose }: SecretGiftProps) {
   const [closing, setClosing] = useState(false);
   const [joining, setJoining] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [error, setError] = useState("");
-  const returning = joined && !celebrating;
-  const titleInAccusative = prizeCase(title, titleAcc);
-  const titleInGenitive = prizeCase(title, titleGen);
+  const showBox = !joined && !celebrating;
 
   const close = () => {
     if (closing || joining) return;
@@ -84,27 +83,29 @@ function SecretGift({ joined, title, titleAcc, titleGen, image, resultsLabel, re
       </div>
 
       <div className="secret__body">
-        <img className="secret__prize" src={image || station} alt="" />
+        <div className={`secret__hero${showBox ? " secret__hero--box" : ""}`}>
+          <img className={showBox ? "secret__box" : "secret__prize"} src={showBox ? secretBox : image || station} alt="" />
+        </div>
         <div className="secret__copy">
           <h1 className="secret__title">
-            {celebrating ? "Вы участвуете!" : returning ? "Вы уже участвуете" : (
+            {showBox ? (
               <>
-                Подарок дня —<br />
-                {title.split("\n").map((line, index) => (
-                  <span key={`${line}-${index}`}>
-                    {index > 0 && <br />}
-                    {formatNbsp(line)}
-                  </span>
-                ))}
+                Что скрывает
+                <br />
+                сегодняшний день?
               </>
+            ) : celebrating ? (
+              "Вы участвуете!"
+            ) : (
+              "Вы уже участвуете"
             )}
           </h1>
           <p className="secret__text">
-            {celebrating
-              ? joinedCopy(titleInGenitive, resultsAt ?? null)
-              : returning
-                ? alreadyCopy(resultsAt ?? null)
-                : <>{formatNbsp(`Сегодня можно выиграть ${titleInAccusative}.`)} {formatNbsp(`Итоги розыгрыша — ${resultsDraw(resultsAt ?? null)}. Для участия достаточно нажать кнопку ниже`)}</>}
+            {showBox
+              ? formatNbsp("Новая ячейка — новый розыгрыш! Нажмите «Участвовать», чтобы узнать, какой подарок мы приготовили сегодня, и получить шанс его выиграть.")
+              : celebrating
+                ? joinedCopy(prizeCase(title, titleGen), resultsAt ?? null)
+                : alreadyCopy(resultsAt ?? null)}
           </p>
         </div>
       </div>
