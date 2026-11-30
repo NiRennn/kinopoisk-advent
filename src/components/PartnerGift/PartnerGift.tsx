@@ -7,7 +7,11 @@ import Button from "../Button/Button";
 import logo from "../../assets/icons/kinopoisk.svg";
 import iceZenit from "../../assets/images/cells/ice-zenit.png";
 import subZenit from "../../assets/images/sub-zenit.png";
-import boxZenitLogo from "../../assets/images/box-zenit-logo.png";
+import boxZenitLogo from "../../assets/images/sub-zenit.png";
+import boxKhlLogo from "../../assets/images/box-khl-logo.png";
+import boxRfsLogo from "../../assets/images/box-rfs-logo.png";
+import boxRuspaceLogo from "../../assets/images/box-ruspace-logo.png";
+import boxVtbLogo from "../../assets/images/box-vtb-logo.png";
 import station from "../../assets/images/cells/ice-yandex1.png";
 import cellRfc from "../../assets/images/cells/cell-rfc1.png";
 import cellKhl from "../../assets/images/cells/cell-khl1.png";
@@ -33,10 +37,18 @@ const MARK: Record<Exclude<PartnerKey, "zenit">, string> = {
 
 const SUB_LOGO: Partial<Record<PartnerKey, string>> = {
   zenit: subZenit,
+  khl: boxKhlLogo,
+  rfc: boxRfsLogo,
+  ruspace: boxRuspaceLogo,
+  vtb: boxVtbLogo
 };
 
 const BOX_LOGO: Partial<Record<PartnerKey, string>> = {
   zenit: boxZenitLogo,
+  khl: boxKhlLogo,
+  rfc: boxRfsLogo,
+  ruspace: boxRuspaceLogo,
+  vtb: boxVtbLogo
 };
 
 const CLUB_KIND: Partial<Record<PartnerKey, string>> = {
@@ -217,7 +229,7 @@ function PartnerGift({
             )}
           </div>
           <div className="secret__copy">
-            <p className="partner__from">{formatNbsp(from)}</p>
+            {!confirmed && <p className="partner__from">{formatNbsp(from)}</p>}
             <h1 className="secret__title">
               {showSecretPrize ? "Секретный приз" : formatNbsp(title)}
             </h1>  <p className="secret__text">
