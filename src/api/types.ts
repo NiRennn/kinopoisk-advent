@@ -59,6 +59,7 @@ export type AdventUser = {
 
 export type Trial = {
   code: string | null
+  share_text?: string | null
   terms: string | null
 }
 

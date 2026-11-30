@@ -44,6 +44,7 @@ function Loading() {
         botUrl: extra?.botUrl ?? "",
         trialCode: null,
         trialTerms: null,
+        trialShareText: null,
         user: extra?.user ?? null,
       })
       go()
@@ -127,6 +128,7 @@ function Loading() {
         botUrl: data.bot_url,
         trialCode: presentCode(data.trial?.code),
         trialTerms: presentTerms(data.trial?.terms),
+        trialShareText: presentTerms(data.trial?.share_text),
         user: data.user,
       })
       go()

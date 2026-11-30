@@ -10,6 +10,7 @@ export type AdventSession = {
   botUrl: string
   trialCode: string | null
   trialTerms: string | null
+  trialShareText: string | null
   user: AdventUser | null
 }
 

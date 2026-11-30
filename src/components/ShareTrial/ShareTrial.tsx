@@ -14,16 +14,16 @@ const TRIAL_TEXT = formatNbsp("Дарим 45 дней мультиподписк
 
 type ShareTrialProps = {
   code: string
-  terms?: string | null
+  shareText?: string | null
   onClose: () => void
 }
 
-function shareTrial(code: string, terms?: string | null) {
-  const text = [terms?.trim(), code].filter(Boolean).join("\n")
+function shareTrial(shareText: string | null | undefined, code: string) {
+  const text = shareText?.trim() || code
   openAppLink(`https://t.me/share/url?url=${encodeURIComponent(text)}`)
 }
 
-function ShareTrial({ code, terms, onClose }: ShareTrialProps) {
+function ShareTrial({ code, shareText, onClose }: ShareTrialProps) {
   const [closing, setClosing] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -74,7 +74,7 @@ function ShareTrial({ code, terms, onClose }: ShareTrialProps) {
           </div>
           <p className="share__note">{formatNbsp("только для новых пользователей")}</p>
         </div>
-        <Button onClick={() => shareTrial(code, terms)}>Поделиться с близкими</Button>
+        <Button onClick={() => shareTrial(shareText, code)}>Поделиться с близкими</Button>
       </div>
     </div>,
     document.body,

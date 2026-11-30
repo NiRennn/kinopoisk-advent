@@ -109,6 +109,7 @@ function Game() {
   const [botUrl] = useState(initial?.botUrl ?? "")
   const [trialCode, setTrialCode] = useState<string | null>(initial?.trialCode ?? null)
   const [trialTerms, setTrialTerms] = useState<string | null>(initial?.trialTerms ?? null)
+  const [trialShareText, setTrialShareText] = useState<string | null>(initial?.trialShareText ?? null)
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [revealGrid, setRevealGrid] = useState(false)
   const [showHint, setShowHint] = useState(false)
@@ -215,11 +216,13 @@ function Game() {
       if (count !== 2) return
       let code = trialCode
       let terms = trialTerms
+      let shareText = trialShareText
       if (!code && liveRef.current) {
         try {
           const data = await openApp()
           code = presentCode(data.trial?.code)
           terms = presentTerms(data.trial?.terms)
+          shareText = presentTerms(data.trial?.share_text)
         } catch {
           code = null
         }
@@ -227,8 +230,9 @@ function Game() {
       if (!code) return
       setTrialCode(code)
       setTrialTerms(terms)
+      setTrialShareText(shareText)
       const session = getAdventSession()
-      if (session) setAdventSession({ ...session, trialCode: code, trialTerms: terms })
+      if (session) setAdventSession({ ...session, trialCode: code, trialTerms: terms, trialShareText: shareText })
       shareAfterClose.current = true
     }
     if (!liveRef.current) {
@@ -440,7 +444,7 @@ function Game() {
       {showShare && trialCode && (
         <ShareTrial
           code={trialCode}
-          terms={trialTerms}
+          shareText={trialShareText}
           onClose={() => {
             setShowShare(false)
             if (localStorage.getItem(TRIAL_TIP_KEY)) return
