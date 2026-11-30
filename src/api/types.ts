@@ -66,6 +66,8 @@ export type OpenResponse = {
   user: AdventUser
   subscribed: boolean
   bot_url: string
+  privacy_url?: string | null
+  rules_url?: string | null
   days: Day[]
   trial?: Trial | null
 }

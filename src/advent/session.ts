@@ -9,11 +9,17 @@ export type AdventSession = {
   days: Day[]
   botUrl: string
   trialCode: string | null
+  trialTerms: string | null
   user: AdventUser | null
 }
 
 export function presentCode(code: string | null | undefined) {
   const value = code?.trim()
+  return value ? value : null
+}
+
+export function presentTerms(terms: string | null | undefined) {
+  const value = terms?.trim()
   return value ? value : null
 }
 

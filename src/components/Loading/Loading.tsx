@@ -9,7 +9,7 @@ import { getTelegramInitData } from "../../api/telegramAuth"
 import { ApiError } from "../../api/client"
 import { openApp } from "../../api/advent"
 import type { AdventUser } from "../../api/types"
-import { prepareDay, presentCode, setAdventSession, type AdventPhase } from "../../advent/session"
+import { prepareDay, presentCode, presentTerms, setAdventSession, type AdventPhase } from "../../advent/session"
 import { initTelegramPlatformAndSafeArea, isMobileTelegram } from "../../utils/telegramPlatform"
 
 const MIN_LOADING_DELAY = 3000
@@ -43,6 +43,7 @@ function Loading() {
         days: [],
         botUrl: extra?.botUrl ?? "",
         trialCode: null,
+        trialTerms: null,
         user: extra?.user ?? null,
       })
       go()
@@ -125,6 +126,7 @@ function Loading() {
         days: data.days.map(prepareDay),
         botUrl: data.bot_url,
         trialCode: presentCode(data.trial?.code),
+        trialTerms: presentTerms(data.trial?.terms),
         user: data.user,
       })
       go()

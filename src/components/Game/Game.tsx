@@ -14,7 +14,7 @@ import Button from "../Button/Button"
 import { ApiError } from "../../api/client"
 import { checkPartner, getDay, joinDay, openApp, submitWinnerForm } from "../../api/advent"
 import type { Day, WinnerForm } from "../../api/types"
-import { getAdventSession, prepareDay, presentCode, setAdventSession, type AdventPhase } from "../../advent/session"
+import { getAdventSession, prepareDay, presentCode, presentTerms, setAdventSession, type AdventPhase } from "../../advent/session"
 import { cellView, partnerKey, partnerLabel } from "../../advent/cells"
 import { dayOf, resultsLabel } from "../../advent/format"
 import { formatNbsp } from "../../utils/typography"
@@ -108,6 +108,7 @@ function Game() {
   const [modal, setModal] = useState<Modal>(null)
   const [botUrl] = useState(initial?.botUrl ?? "")
   const [trialCode, setTrialCode] = useState<string | null>(initial?.trialCode ?? null)
+  const [trialTerms, setTrialTerms] = useState<string | null>(initial?.trialTerms ?? null)
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [revealGrid, setRevealGrid] = useState(false)
   const [showHint, setShowHint] = useState(false)
@@ -213,18 +214,21 @@ function Game() {
       const count = joinedDays(days.map((item) => (item.date === next.date ? next : item)))
       if (count !== 2) return
       let code = trialCode
+      let terms = trialTerms
       if (!code && liveRef.current) {
         try {
           const data = await openApp()
           code = presentCode(data.trial?.code)
+          terms = presentTerms(data.trial?.terms)
         } catch {
           code = null
         }
       }
       if (!code) return
       setTrialCode(code)
+      setTrialTerms(terms)
       const session = getAdventSession()
-      if (session) setAdventSession({ ...session, trialCode: code })
+      if (session) setAdventSession({ ...session, trialCode: code, trialTerms: terms })
       shareAfterClose.current = true
     }
     if (!liveRef.current) {
@@ -436,6 +440,7 @@ function Game() {
       {showShare && trialCode && (
         <ShareTrial
           code={trialCode}
+          terms={trialTerms}
           onClose={() => {
             setShowShare(false)
             if (localStorage.getItem(TRIAL_TIP_KEY)) return

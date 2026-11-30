@@ -14,19 +14,16 @@ const TRIAL_TEXT = formatNbsp("Дарим 45 дней мультиподписк
 
 type ShareTrialProps = {
   code: string
+  terms?: string | null
   onClose: () => void
 }
 
-function shareTrial(code: string) {
-  const text = `${TRIAL_TITLE}\n${TRIAL_TEXT}\n${code}`
-  const shareUrl = new URL("https://t.me/share/url")
-  // Без url t.me отвечает 302 на telegram.org: iOS открывает сайт, десктоп молча игнорирует ссылку.
-  shareUrl.searchParams.set("url", "https://t.me/")
-  shareUrl.searchParams.set("text", text)
-  openAppLink(shareUrl.toString())
+function shareTrial(code: string, terms?: string | null) {
+  const text = [terms?.trim(), code].filter(Boolean).join("\n")
+  openAppLink(`https://t.me/share/url?url=${encodeURIComponent(text)}`)
 }
 
-function ShareTrial({ code, onClose }: ShareTrialProps) {
+function ShareTrial({ code, terms, onClose }: ShareTrialProps) {
   const [closing, setClosing] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -77,7 +74,7 @@ function ShareTrial({ code, onClose }: ShareTrialProps) {
           </div>
           <p className="share__note">{formatNbsp("только для новых пользователей")}</p>
         </div>
-        <Button onClick={() => shareTrial(code)}>Поделиться с близкими</Button>
+        <Button onClick={() => shareTrial(code, terms)}>Поделиться с близкими</Button>
       </div>
     </div>,
     document.body,
