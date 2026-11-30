@@ -367,7 +367,7 @@ function Result({
             )}
 
             <Button onClick={onClose}>
-              {outcome === "missed" ? "К календарю" : "К Адвенту"}
+              {outcome === "missed" ? "К календарю" : "К календарю"}
             </Button>
           </div>
         </div>
@@ -375,7 +375,7 @@ function Result({
 
       {fail && !hasFact && (
         <div className="result__actions">
-          <Button onClick={onClose}>{outcome === "missed" ? "К календарю" : "К Адвенту"}</Button>
+          <Button onClick={onClose}>{outcome === "missed" ? "К календарю" : "К календарю"}</Button>
         </div>
       )}
     </div>,
