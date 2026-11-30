@@ -19,7 +19,11 @@ type ShareTrialProps = {
 
 function shareTrial(code: string) {
   const text = `${TRIAL_TITLE}\n${TRIAL_TEXT}\n${code}`
-  openAppLink(`https://t.me/share/url?text=${encodeURIComponent(text)}`)
+  const shareUrl = new URL("https://t.me/share/url")
+  // Без url t.me отвечает 302 на telegram.org: iOS открывает сайт, десктоп молча игнорирует ссылку.
+  shareUrl.searchParams.set("url", "https://t.me/")
+  shareUrl.searchParams.set("text", text)
+  openAppLink(shareUrl.toString())
 }
 
 function ShareTrial({ code, onClose }: ShareTrialProps) {
