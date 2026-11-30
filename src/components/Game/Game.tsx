@@ -95,11 +95,43 @@ function pendingAction(days: Day[]): { day: Day; mode: "cell" | "result" } | nul
   return day ? { day, mode: "result" } : null
 }
 
+function telegramLink(raw: string) {
+  const trimmed = raw.trim()
+  const withProtocol = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : /^(t\.me|telegram\.me|telegram\.dog)\//i.test(trimmed)
+      ? `https://${trimmed}`
+      : trimmed.startsWith("@")
+        ? `https://t.me/${trimmed.slice(1)}`
+        : trimmed
+  let url: URL
+  try {
+    url = new URL(withProtocol)
+  } catch {
+    return null
+  }
+  const host = url.hostname.toLowerCase().replace(/^www\./, "")
+  if (host !== "t.me" && host !== "telegram.me" && host !== "telegram.dog") return null
+  const parts = url.pathname.split("/").filter(Boolean)
+  if (parts[0] === "s" && parts.length > 1) parts.shift()
+  return `https://t.me/${parts.join("/")}${url.search}${url.hash}`
+}
+
 function openTelegram(url: string) {
   if (!url) return
+  const link = telegramLink(url)
   const tg = window.Telegram?.WebApp
-  if (typeof tg?.openTelegramLink === "function") tg.openTelegramLink(url)
-  else window.open(url, "_blank", "noopener")
+  if (link && typeof tg?.openTelegramLink === "function") {
+    try {
+      tg.openTelegramLink(link, { force_request: true })
+    } catch {
+      // The client rejected the link.
+    }
+    return
+  }
+  const target = link ?? url
+  if (typeof tg?.openLink === "function") tg.openLink(target)
+  else window.open(target, "_blank", "noopener")
 }
 
 function joinedDays(list: Day[]) {

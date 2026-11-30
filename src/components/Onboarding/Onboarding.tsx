@@ -7,18 +7,42 @@ import logo from "../../assets/icons/kinopoisk.svg";
 import Button from "../Button/Button";
 import { formatNbsp } from "../../utils/typography";
 
+const PRAVILA_KEY = "kp-advent-onboarding-pravila";
+
+function pravilaSeen() {
+  try {
+    return localStorage.getItem(PRAVILA_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markPravilaSeen() {
+  try {
+    localStorage.setItem(PRAVILA_KEY, "1");
+  } catch {
+    // Storage can be unavailable in private mode.
+  }
+}
+
 type OnboardingProps = {
   onClose: () => void;
 };
 
 function Onboarding({ onClose }: OnboardingProps) {
   const [closing, setClosing] = useState(false);
+  const [hidePravila] = useState(pravilaSeen);
 
   const close = () => {
     if (closing) return;
     setClosing(true);
   };
   useTelegramBackButton(close);
+
+  const openCalendar = () => {
+    markPravilaSeen();
+    close();
+  };
 
   return createPortal(
     <div
@@ -51,8 +75,10 @@ function Onboarding({ onClose }: OnboardingProps) {
       </div>
 
 
-      <Button variant="primary" onClick={close}>Открыть календарь</Button>
-      <span className="onboarding__pravila">Продолжая, вы&nbsp;принимаете <a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">правила акции</a> и&nbsp;<a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">условия политики приватности</a></span>
+      <Button variant="primary" onClick={openCalendar}>Открыть календарь</Button>
+      {!hidePravila && (
+        <span className="onboarding__pravila">Продолжая, вы&nbsp;принимаете <a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">правила акции</a> и&nbsp;<a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">условия политики приватности</a></span>
+      )}
     </div>,
     document.body,
   );
