@@ -7,6 +7,7 @@ import copy from "../../assets/icons/copy.svg"
 import cross from "../../assets/icons/cross.svg"
 import books from "../../assets/images/books.png"
 import { formatNbsp } from "../../utils/typography"
+import { openAppLink } from "../../utils/openAppLink"
 
 const TRIAL_TITLE = "Спасибо, что вы с нами!"
 const TRIAL_TEXT = formatNbsp("Дарим 45 дней мультиподписки Яндекс Плюс бесплатно для близких")
@@ -18,10 +19,7 @@ type ShareTrialProps = {
 
 function shareTrial(code: string) {
   const text = `${TRIAL_TITLE}\n${TRIAL_TEXT}\n${code}`
-  const link = `https://t.me/share/url?text=${encodeURIComponent(text)}`
-  const tg = window.Telegram?.WebApp
-  if (typeof tg?.openTelegramLink === "function") tg.openTelegramLink(link)
-  else window.open(link, "_blank", "noopener")
+  openAppLink(`https://t.me/share/url?text=${encodeURIComponent(text)}`)
 }
 
 function ShareTrial({ code, onClose }: ShareTrialProps) {

@@ -6,6 +6,7 @@ import cubes from "../../assets/images/cubes.png";
 import logo from "../../assets/icons/kinopoisk.svg";
 import Button from "../Button/Button";
 import { formatNbsp } from "../../utils/typography";
+import { openAppLink } from "../../utils/openAppLink";
 
 const PRAVILA_KEY = "kp-advent-onboarding-pravila";
 
@@ -77,7 +78,7 @@ function Onboarding({ onClose }: OnboardingProps) {
 
       <Button variant="primary" onClick={openCalendar}>Открыть календарь</Button>
       {!hidePravila && (
-        <span className="onboarding__pravila">Продолжая, вы&nbsp;принимаете <a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">правила акции</a> и&nbsp;<a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">условия политики приватности</a></span>
+        <span className="onboarding__pravila">Продолжая, вы&nbsp;принимаете <a href="https://ya.ru/" onClick={(event) => { event.preventDefault(); openAppLink(event.currentTarget.href); }}>правила акции</a> и&nbsp;<a href="https://ya.ru/" onClick={(event) => { event.preventDefault(); openAppLink(event.currentTarget.href); }}>условия политики приватности</a></span>
       )}
     </div>,
     document.body,

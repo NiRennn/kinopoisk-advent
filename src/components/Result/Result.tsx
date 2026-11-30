@@ -10,6 +10,7 @@ import { ApiError } from "../../api/client";
 import type { Fact, Prize, WinnerForm } from "../../api/types";
 import { formatDayMonth, resultsWhen } from "../../advent/format";
 import { formatNbsp } from "../../utils/typography";
+import { openAppLink } from "../../utils/openAppLink";
 import { revealResult } from "../../utils/motion";
 
 export type ResultOutcome = "win" | "lose" | "missed";
@@ -175,15 +176,9 @@ function Result({
                 )}{" "}
                 <a
                   href="https://www.kinopoisk.ru/special/matchmaximum/"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   onClick={(event) => {
-                    const tg = window.Telegram?.WebApp;
-
-                    if (typeof tg?.openLink === "function") {
-                      event.preventDefault();
-                      tg.openLink(event.currentTarget.href);
-                    }
+                    event.preventDefault();
+                    openAppLink(event.currentTarget.href);
                   }}
                 >
                   https://www.kinopoisk.ru/special/matchmaximum/
@@ -269,7 +264,13 @@ function Result({
             />
             <p>
               Принимаю{" "}
-              <a href="https://ya.ru/" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://ya.ru/"
+                onClick={(event) => {
+                  event.preventDefault();
+                  openAppLink(event.currentTarget.href);
+                }}
+              >
                 условия обработки персональных данных
               </a>
             </p>
@@ -345,15 +346,7 @@ function Result({
             {factUrl && (
               <Button
                 variant="secondary"
-                onClick={() => {
-                  const tg = window.Telegram?.WebApp;
-
-                  if (typeof tg?.openLink === "function") {
-                    tg.openLink(factUrl);
-                  } else {
-                    window.open(factUrl, "_blank", "noopener,noreferrer");
-                  }
-                }}
+                onClick={() => openAppLink(factUrl)}
               >
                 Узнать больше
                 <svg
