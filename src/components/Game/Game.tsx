@@ -465,7 +465,7 @@ function Game() {
       {phase === "subscribe" && (
         <div className="game__gate">
           <h1>Сначала подпишитесь на каналы в боте</h1>
-          {botUrl && <Button onClick={() => openAppLink(botUrl)}>Открыть бота</Button>}
+          {botUrl && <Button onClick={() => openAppLink(botUrl)}>Перейти в бот</Button>}
         </div>
       )}
 
