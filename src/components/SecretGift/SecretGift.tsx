@@ -7,7 +7,8 @@ import logo from "../../assets/icons/kinopoisk.svg";
 import station from "../../assets/images/cells/ice-yandex1.png";
 import phone from "../../assets/images/cells/ice-iphone1.png";
 import hlop from "../../assets/icons/hlop.svg";
-import { alreadyCopy, joinedCopy, prizeCase } from "../../advent/format";
+import { joinedCopy, prizeCase } from "../../advent/format";
+// import { alreadyCopy } from "../../advent/format";
 import { formatNbsp } from "../../utils/typography";
 import secretBox from "../../assets/images/cells/ice-prize1.png";
 
@@ -57,7 +58,7 @@ function SecretGift({ joined, title, titleGen, image, resultsLabel, resultsAt, o
 
   return createPortal(
     <div
-      className={`secret${celebrating ? " secret--joined" : ""}${closing ? " secret--closing" : ""}`}
+      className={`secret${!showBox ? " secret--joined" : ""}${closing ? " secret--closing" : ""}`}
       onTransitionEnd={(event) => {
         if (
           event.target === event.currentTarget &&
@@ -94,18 +95,18 @@ function SecretGift({ joined, title, titleGen, image, resultsLabel, resultsAt, o
                 <br />
                 сегодняшний день?
               </>
-            ) : celebrating ? (
-              "Вы участвуете!"
             ) : (
-              "Вы уже участвуете"
+              "Вы участвуете!"
             )}
+            {/* ) : (
+              "Вы уже участвуете"
+            )} */}
           </h1>
           <p className="secret__text">
             {showBox
               ? formatNbsp("Новая ячейка — новый розыгрыш! Нажмите «Участвовать», чтобы узнать, какой подарок мы приготовили сегодня, и получить шанс его выиграть.")
-              : celebrating
-                ? joinedCopy(prizeCase(title, titleGen), resultsAt ?? null)
-                : alreadyCopy(resultsAt ?? null)}
+              : joinedCopy(prizeCase(title, titleGen), resultsAt ?? null)}
+            {/* : alreadyCopy(resultsAt ?? null) */}
           </p>
         </div>
       </div>
