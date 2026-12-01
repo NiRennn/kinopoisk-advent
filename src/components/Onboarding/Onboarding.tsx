@@ -78,7 +78,7 @@ function Onboarding({ onClose }: OnboardingProps) {
 
       <Button variant="primary" onClick={openCalendar}>Открыть календарь</Button>
       {!hidePravila && (
-        <span className="onboarding__pravila">Продолжая, вы&nbsp;принимаете <a href="https://yandex.ru/legal/advent_kinopoisk/ru/" onClick={(event) => { event.preventDefault(); openAppLink(event.currentTarget.href); }}>правила акции</a> и&nbsp;<a href="https://ya.ru/" onClick={(event) => { event.preventDefault(); openAppLink(event.currentTarget.href); }}>условия политики приватности</a></span>
+        <span className="onboarding__pravila">Продолжая, вы&nbsp;принимаете <a href="https://yandex.ru/legal/advent_kinopoisk/ru/" onClick={(event) => { event.preventDefault(); openAppLink(event.currentTarget.href); }}>правила акции</a> и&nbsp;<a href="https://yandex.ru/legal/confidential/ru/" onClick={(event) => { event.preventDefault(); openAppLink(event.currentTarget.href); }}>условия политики приватности</a></span>
       )}
     </div>,
     document.body,
