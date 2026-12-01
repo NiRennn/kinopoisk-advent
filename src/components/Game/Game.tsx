@@ -142,6 +142,7 @@ function Game() {
     return next
   }
 
+
   useEffect(() => {
     if (getAdventSession()) return
     navigate({ pathname: appRoutes.LOADDING, search: window.location.search }, { replace: true })
@@ -507,7 +508,7 @@ function Game() {
               : null
           }
           onJoin={() => participate(modal.day)}
-          onRules={() => openAppLink(botUrl)}
+          onRules={() => openAppLink("https://yandex.ru/legal/advent_kinopoisk/ru/")}
           onClaim={() => {
             setModal({
               type: "result",

@@ -265,7 +265,7 @@ function Result({
             <p>
               Принимаю{" "}
               <a
-                href="https://ya.ru/"
+                href="https://yandex.ru/legal/confidential/ru/"
                 onClick={(event) => {
                   event.preventDefault();
                   openAppLink(event.currentTarget.href);
