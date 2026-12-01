@@ -12,11 +12,13 @@ import boxKhlLogo from "../../assets/images/box-khl-logo.png";
 import boxRfsLogo from "../../assets/images/box-rfs-logo.png";
 import boxRuspaceLogo from "../../assets/images/box-ruspace-logo.png";
 import boxVtbLogo from "../../assets/images/box-vtb-logo.png";
+import box80Logo from "../../assets/images/box-80-logo.png";
 import station from "../../assets/images/cells/ice-yandex1.png";
 import cellRfc from "../../assets/images/cells/cell-rfc1.png";
 import cellKhl from "../../assets/images/cells/cell-khl1.png";
 import cellRuspace from "../../assets/images/cells/cell-ruspace1.png";
 import cellVtb from "../../assets/images/cells/cell-vtb1.png";
+import cell80 from "../../assets/images/cells/cell-80.png";
 import phone from "../../assets/images/cells/ice-iphone1.png";
 import hlop from "../../assets/icons/hlop.svg";
 import info from "../../assets/icons/info-orange.svg";
@@ -32,7 +34,8 @@ const MARK: Record<Exclude<PartnerKey, "zenit">, string> = {
   rfc: cellRfc,
   khl: cellKhl,
   ruspace: cellRuspace,
-  vtb: cellVtb
+  vtb: cellVtb,
+  hockey80: cell80,
 };
 
 const SUB_LOGO: Partial<Record<PartnerKey, string>> = {
@@ -40,7 +43,8 @@ const SUB_LOGO: Partial<Record<PartnerKey, string>> = {
   khl: boxKhlLogo,
   rfc: boxRfsLogo,
   ruspace: boxRuspaceLogo,
-  vtb: boxVtbLogo
+  vtb: boxVtbLogo,
+  hockey80: box80Logo,
 };
 
 const BOX_LOGO: Partial<Record<PartnerKey, string>> = {
@@ -48,7 +52,8 @@ const BOX_LOGO: Partial<Record<PartnerKey, string>> = {
   khl: boxKhlLogo,
   rfc: boxRfsLogo,
   ruspace: boxRuspaceLogo,
-  vtb: boxVtbLogo
+  vtb: boxVtbLogo,
+  hockey80: box80Logo,
 };
 
 const CLUB_KIND: Partial<Record<PartnerKey, string>> = {

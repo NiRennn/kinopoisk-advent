@@ -9,8 +9,9 @@ import icePrize from "../assets/images/cells/ice-prize1.png"
 import iceYandex from "../assets/images/cells/ice-yandex1.png"
 import iceZenit from "../assets/images/cells/ice-zenit.png"
 import cellVtb from "../assets/images/cells/cell-vtb1.png"
+import cell80 from "../assets/images/cells/cell-80.png"
 
-export type PartnerKey = "zenit" | "rfc" | "khl" | "ruspace" | "vtb"
+export type PartnerKey = "zenit" | "rfc" | "khl" | "ruspace" | "vtb" | "hockey80"
 
 const PARTNER_CELL: Record<PartnerKey, string> = {
   zenit: cellZenit,
@@ -18,12 +19,14 @@ const PARTNER_CELL: Record<PartnerKey, string> = {
   khl: cellKhl,
   ruspace: cellRuspace,
   vtb: cellVtb,
+  hockey80: cell80,
 }
 
 function keyFromName(value: string | null | undefined): PartnerKey | null {
   const name = (value ?? "").toLowerCase().replace(/[«»"]/g, "").replace(/\s+/g, " ").trim()
   if (!name) return null
   if (name.includes("зенит") || name.includes("zenit")) return "zenit"
+  if ((name.includes("кхл") || name.includes("khl")) && name.includes("клуб")) return "hockey80"
   if (name === "кхл" || name === "khl") return "khl"
   if (name.includes("роскосмос") || name.includes("space") || name.includes("ruspace")) return "ruspace"
   if (name.includes("рфс") || name.includes("rfc")) return "rfc"
@@ -41,7 +44,8 @@ const PARTNER_NAME: Record<PartnerKey, string> = {
   rfc: "РФС",
   khl: "КХЛ",
   ruspace: "Роскосмос",
-  vtb: "ВТБ"
+  vtb: "ВТБ",
+  hockey80: "КХЛ и клубов",
 }
 
 export function partnerLabel(day: Day) {

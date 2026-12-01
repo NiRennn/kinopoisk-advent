@@ -5,6 +5,8 @@ import bubble from "../assets/images/bubble.png"
 import cubes from "../assets/images/cubes.png"
 import kpLoading from "../assets/images/kp-loading1.webp"
 import subZenit from "../assets/images/sub-zenit.png"
+import cell80 from "../assets/images/cells/cell-80.png"
+import box80Logo from "../assets/images/box-80-logo.png"
 import cellEmpty from "../assets/images/cells/cell-empty1.png"
 import cellKhl from "../assets/images/cells/cell-khl1.png"
 import cellPrize from "../assets/images/cells/cell-prize1.png"
@@ -34,6 +36,8 @@ export const APP_PRELOAD_IMAGES: string[] = Array.from(
     cubes,
     kpLoading,
     subZenit,
+    cell80,
+    box80Logo,
     cellEmpty,
     cellKhl,
     cellPrize,
