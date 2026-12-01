@@ -9,7 +9,6 @@ import icePrize from "../assets/images/cells/ice-prize1.png"
 import iceYandex from "../assets/images/cells/ice-yandex1.png"
 import iceZenit from "../assets/images/cells/ice-zenit.png"
 import cellVtb from "../assets/images/cells/cell-vtb1.png"
-import { dayOf } from "./format"
 
 export type PartnerKey = "zenit" | "rfc" | "khl" | "ruspace" | "vtb"
 
@@ -21,23 +20,20 @@ const PARTNER_CELL: Record<PartnerKey, string> = {
   vtb: cellVtb,
 }
 
-const PARTNER_DAY: Record<number, PartnerKey> = {
-  3: "zenit",
-  7: "rfc",
-  11: "khl",
-  15: "ruspace",
-  21: "vtb",
+function keyFromName(value: string | null | undefined): PartnerKey | null {
+  const name = (value ?? "").toLowerCase().replace(/[«»"]/g, "").replace(/\s+/g, " ").trim()
+  if (!name) return null
+  if (name.includes("зенит") || name.includes("zenit")) return "zenit"
+  if (name === "кхл" || name === "khl") return "khl"
+  if (name.includes("роскосмос") || name.includes("space") || name.includes("ruspace")) return "ruspace"
+  if (name.includes("рфс") || name.includes("rfc")) return "rfc"
+  if (name.includes("втб") || name.includes("vtb")) return "vtb"
+  return null
 }
 
 export function partnerKey(day: Day): PartnerKey | null {
   if (day.kind !== "partner") return null
-  const title = `${day.partner?.title ?? ""} ${day.prize?.partner ?? ""} ${day.prize?.title ?? ""}`.toLowerCase()
-  if (title.includes("зенит") || title.includes("zenit")) return "zenit"
-  if (title.includes("кхл") || title.includes("khl")) return "khl"
-  if (title.includes("роскосмос") || title.includes("space") || title.includes("ruspace")) return "ruspace"
-  if (title.includes("рфс") || title.includes("rfc")) return "rfc"
-  if (title.includes("втб") || title.includes("vtb")) return "vtb"
-  return PARTNER_DAY[dayOf(day.date)] ?? null
+  return keyFromName(day.partner?.title) ?? keyFromName(day.prize?.partner)
 }
 
 const PARTNER_NAME: Record<PartnerKey, string> = {
