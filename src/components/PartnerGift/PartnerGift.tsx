@@ -25,7 +25,7 @@ import info from "../../assets/icons/info-orange.svg";
 import refresh from "../../assets/icons/sub-check.svg";
 import { ApiError } from "../../api/client";
 import type { PartnerKey } from "../../advent/cells";
-import { alreadyCopy, partnerSubscribeCopy } from "../../advent/format"; import { formatNbsp } from "../../utils/typography";
+import { partnerSubscribeCopy, resultsNotice } from "../../advent/format"; import { formatNbsp } from "../../utils/typography";
 import secretBox from '../../assets/images/cells/ice-prize1.png'
 
 type PartnerStep = "subscribe" | "checking" | "failed" | "gift";
@@ -85,6 +85,7 @@ type PartnerGiftProps = {
   partnerTitle?: string | null;
   mark?: PartnerKey | null;
   image?: string | null;
+  text?: string | null;
   resultsLabel: string;
   resultsAt?: string | null;
   onSubscribe: () => void;
@@ -110,6 +111,7 @@ function PartnerGift({
   partnerTitle,
   mark = null,
   image,
+  text,
   resultsLabel,
   resultsAt,
   onSubscribe,
@@ -236,11 +238,17 @@ function PartnerGift({
           <div className="secret__copy">
             {!confirmed && <p className="partner__from">{formatNbsp(from)}</p>}
             <h1 className="secret__title">
-              {showSecretPrize ? "Секретный приз" : formatNbsp(title)}
-            </h1>  <p className="secret__text">
-              {confirmed
-                ? alreadyCopy(resultsAt ?? null)
-                : formatNbsp(`Для участия нажмите кнопку ниже. ${resultsLabel}`)}
+              {showSecretPrize ? "Секретный приз" : "Вы участвуете!"}
+            </h1>
+            <p className="secret__text">
+              {confirmed ? (
+                <>
+                  {text?.trim() ? <>{formatNbsp(text.trim())}<br /></> : null}
+                  {resultsNotice(resultsAt ?? null)}
+                </>
+              ) : (
+                formatNbsp(`Для участия нажмите кнопку ниже. ${resultsLabel}`)
+              )}
             </p>
           </div>
         </div>

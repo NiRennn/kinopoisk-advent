@@ -530,6 +530,7 @@ function Game() {
           partnerTitle={day.prize?.partner}
           mark={partnerKey(day)}
           image={day.prize?.image}
+          text={day.prize?.text}
           resultsLabel={label}
           resultsAt={day.results_at}
           onSubscribe={() => {

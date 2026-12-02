@@ -109,15 +109,16 @@ export function prizeCase(title: string, cased?: string | null) {
   return title.replace(/\s*\n\s*/g, " ").trim()
 }
 
-export function joinedCopy(titleGen: string, iso: string | null) {
-  const prize = titleGen.replace(/\s*\n\s*/g, " ").trim() || "приза"
+function resultsAppear(iso: string | null) {
   const tail = "Когда они будут готовы, в Telegram придет уведомление."
-  if (!iso) return formatNbsp(`Вы участвуете в розыгрыше ${prize}! Итоги появятся скоро. ${tail}`)
+  if (!iso) return `Итоги появятся скоро. ${tail}`
 
   const when = moscowDate(iso)
   const now = moscowDate(new Date().toISOString())
   const whenStamp = Date.UTC(when.y, when.m - 1, when.d)
   const nowStamp = Date.UTC(now.y, now.m - 1, now.d)
+  if (whenStamp < nowStamp) return `Итоги появятся скоро. ${tail}`
+
   const tomorrow = new Date(nowStamp + 86_400_000)
   const isTomorrow =
     when.y === tomorrow.getUTCFullYear() &&
@@ -125,9 +126,16 @@ export function joinedCopy(titleGen: string, iso: string | null) {
     when.d === tomorrow.getUTCDate()
   const date = `${when.d} ${MONTHS[when.m - 1]}`
   const whenText = isTomorrow ? `завтра, ${date}, после ${when.hm} МСК` : `${date}, после ${when.hm} МСК`
+  return `Итоги появятся ${whenText}. ${tail}`
+}
 
-  if ((whenStamp < nowStamp)) return formatNbsp(`Вы участвуете в розыгрыше ${prize}! Итоги появятся скоро. ${tail}`)
-  return formatNbsp(`Вы участвуете в розыгрыше ${prize}! Итоги появятся ${whenText}. ${tail}`)
+export function resultsNotice(iso: string | null) {
+  return formatNbsp(resultsAppear(iso))
+}
+
+export function joinedCopy(titleGen: string, iso: string | null) {
+  const prize = titleGen.replace(/\s*\n\s*/g, " ").trim() || "приза"
+  return formatNbsp(`Вы участвуете в розыгрыше ${prize}! ${resultsAppear(iso)}`)
 }
 
 export function alreadyCopy(iso: string | null) {
