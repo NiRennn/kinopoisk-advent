@@ -10,12 +10,11 @@ import { formatNbsp } from "../../utils/typography";
  
 type PastDayProps = {
   image?: string | null;
-  text?: string | null;
   onClose: () => void;
   onOpen: () => void;
 };
 
-function PastDay({ image, text, onClose, onOpen }: PastDayProps) {
+function PastDay({ image, onClose, onOpen }: PastDayProps) {
   const [closing, setClosing] = useState(false);
   const opening = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -67,7 +66,7 @@ function PastDay({ image, text, onClose, onOpen }: PastDayProps) {
             известны
           </h2>
           <p className="past__text">
-            {formatNbsp(text || "Итоги уже известны. Откройте их, чтобы узнать, повезло ли вам.")}
+            {formatNbsp("Итоги уже известны. Откройте их, чтобы узнать, повезло ли вам.")}
           </p>
         </div>
         <Button onClick={open}>Открыть итоги</Button>

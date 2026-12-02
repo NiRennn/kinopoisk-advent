@@ -557,7 +557,6 @@ function Game() {
       {phase === "ready" && modal?.type === "past" && (
         <PastDay
           image={modal.day.prize?.image}
-          text={modal.day.prize?.text}
           onClose={() => setModal(null)}
           onOpen={() => setModal(screenFor(modal.day, "result"))}
         />
