@@ -243,7 +243,7 @@ function PartnerGift({
             <p className="secret__text">
               {confirmed ? (
                 <>
-                  {text?.trim() ? <>{formatNbsp(text.trim())}<br /></> : null}
+                  {text?.trim() ? `${formatNbsp(text.trim())} ` : ""}
                   {resultsNotice(resultsAt ?? null)}
                 </>
               ) : (
