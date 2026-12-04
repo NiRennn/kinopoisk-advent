@@ -15,18 +15,18 @@ function AppRoutes() {
   useEffect(() => {
     window.Telegram.WebApp.ready();
     initTelegramPlatformAndSafeArea();
-     navigate(appRoutes.LOADDING, { replace: true });
+    navigate(appRoutes.LOADDING, { replace: true });
   }, []);
 
   return (
     <div className="App">
-      
+
       <Routes>
         <Route path={appRoutes.LOADDING} element={<Loading />} />
         <Route path={appRoutes.GAME} element={<Game />} />
 
-        
-        
+
+
       </Routes>
     </div>
   );

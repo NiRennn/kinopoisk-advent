@@ -43,6 +43,26 @@ const FAIL_LEAD: Record<Exclude<ResultOutcome, "win">, string> = {
   missed: formatNbsp("Прием заявок уже завершен. Зато впереди еще новые подарки!"),
 };
 
+function phoneDigits(value: string) {
+  let digits = value.replace(/\D/g, "")
+  if (digits.startsWith("8")) digits = `7${digits.slice(1)}`
+  if (digits.startsWith("7")) digits = digits.slice(1)
+  return digits.slice(0, 10)
+}
+
+function phoneMask(value: string) {
+  const digits = phoneDigits(value)
+  if (!digits) return ""
+  const parts = [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6, 8), digits.slice(8, 10)]
+  let masked = "+7"
+  if (parts[0]) masked += ` (${parts[0]}`
+  if (parts[0].length === 3) masked += ")"
+  if (parts[1]) masked += ` ${parts[1]}`
+  if (parts[2]) masked += `-${parts[2]}`
+  if (parts[3]) masked += `-${parts[3]}`
+  return masked
+}
+
 function Result({
   date,
   outcome,
@@ -84,6 +104,7 @@ function Result({
   const ready =
     name.trim() !== "" &&
     contact.trim() !== "" &&
+    phoneDigits(contact).length === 10 &&
     city.trim() !== "" &&
     address.trim() !== "" &&
     consent;
@@ -224,12 +245,15 @@ function Result({
           </label>
           <label className="result__field">
             <span>
-              Контакт для связи <i>*</i>
+              Контакт для связи <i>*</i>
             </span>
             <input
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
               value={contact}
-              placeholder="Телефон"
-              onChange={(event) => setContact(event.target.value)}
+              placeholder="+7 (999) 123-45-67"
+              onChange={(event) => setContact(phoneMask(event.target.value))}
             />
           </label>
           <label className="result__field">
