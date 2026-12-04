@@ -527,7 +527,7 @@ function Game() {
           title={day.prize?.title || "Клубный мерч!"}
           partnerName={partnerLabel(day)}
           partnerGen={day.prize?.partner_gen}
-          partnerTitle={day.prize?.partner}
+          partnerTitle={day.partner?.title}
           mark={partnerKey(day)}
           image={day.prize?.image}
           text={day.prize?.text}

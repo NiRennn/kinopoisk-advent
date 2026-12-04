@@ -64,7 +64,7 @@ const CLUB_KIND: Partial<Record<PartnerKey, string>> = {
 function channelLine(mark: PartnerKey | null, partner: string | null | undefined) {
   const name = partner?.trim() ?? ""
   const quoted = name ? (/[«»]/.test(name) ? name : `«${name}»`) : ""
-  const kind = mark ? CLUB_KIND[mark] ?? "" : ""
+  const kind = mark && !/клуб/i.test(name) ? CLUB_KIND[mark] ?? "" : ""
   return [kind, quoted].filter(Boolean).join(" ")
 }
 

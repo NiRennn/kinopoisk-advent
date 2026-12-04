@@ -192,6 +192,6 @@ export function partnerOfferCopy(title: string, iso: string | null) {
 export function partnerSubscribeCopy() {
 
   return formatNbsp(
-    `Подпишитесь на канал клуба-партнёра. После подписки можно сразу проверить выполнение условия.`,
+    `После подписки можно сразу проверить выполнение условия.`,
   )
 }
