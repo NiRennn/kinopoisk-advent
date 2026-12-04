@@ -228,7 +228,7 @@ function Result({
             </span>
             <input
               value={contact}
-              placeholder="Телефон, E-mail, Telegram, MAX"
+              placeholder="Телефон"
               onChange={(event) => setContact(event.target.value)}
             />
           </label>
