@@ -110,7 +110,7 @@ export function prizeCase(title: string, cased?: string | null) {
 }
 
 function resultsAppear(iso: string | null) {
-  const tail = "Когда они будут готовы, в Telegram придет уведомление."
+  const tail = "Как только они будут готовы, в Telegram придет уведомления."
   if (!iso) return `Итоги появятся скоро. ${tail}`
 
   const when = moscowDate(iso)
@@ -125,8 +125,8 @@ function resultsAppear(iso: string | null) {
     when.m === tomorrow.getUTCMonth() + 1 &&
     when.d === tomorrow.getUTCDate()
   const date = `${when.d} ${MONTHS[when.m - 1]}`
-  const whenText = isTomorrow ? `завтра, ${date}, после ${when.hm} МСК` : `${date}, после ${when.hm} МСК`
-  return `Итоги появятся ${whenText}. ${tail}`
+  const whenText = isTomorrow ? `завтра, ${date} в ${when.hm} МСК` : `${date} в ${when.hm} МСК`
+  return `Итоги — ${whenText}. ${tail}`
 }
 
 export function resultsNotice(iso: string | null) {
