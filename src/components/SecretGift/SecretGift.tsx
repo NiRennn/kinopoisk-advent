@@ -31,6 +31,7 @@ function SecretGift({ joined, title, titleGen, image, resultsLabel, resultsAt, o
   const [celebrating, setCelebrating] = useState(false);
   const [error, setError] = useState("");
   const showBox = !joined && !celebrating;
+  const matchMaximum = !showBox && /\/match-maximum[^/?#]*\.webp(?:$|[?#])/i.test(image ?? "");
 
   const close = () => {
     if (closing || joining) return;
@@ -84,7 +85,7 @@ function SecretGift({ joined, title, titleGen, image, resultsLabel, resultsAt, o
       </div>
 
       <div className="secret__body">
-        <div className={`secret__hero${showBox ? " secret__hero--box" : ""}`}>
+        <div className={`secret__hero${showBox ? " secret__hero--box" : ""}${matchMaximum ? " secret__hero--match" : ""}`}>
           <img className={showBox ? "secret__box" : "secret__prize"} src={showBox ? secretBox : image || station} alt="" />
         </div>
         <div className="secret__copy">
