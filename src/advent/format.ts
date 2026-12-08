@@ -110,7 +110,7 @@ export function prizeCase(title: string, cased?: string | null) {
 }
 
 function resultsAppear(iso: string | null) {
-  const tail = "Как только они будут готовы, в Telegram придет уведомления."
+  const tail = "Как только они будут готовы, в Telegram придет уведомление."
   if (!iso) return `Итоги появятся скоро. ${tail}`
 
   const when = moscowDate(iso)
