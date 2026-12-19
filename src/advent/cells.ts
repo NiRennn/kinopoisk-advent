@@ -4,6 +4,7 @@ import cellKhl from "../assets/images/cells/cell-khl1.png"
 import cellPrize from "../assets/images/cells/cell-prize1.png"
 import cellRfc from "../assets/images/cells/cell-rfc1.png"
 import cellRuspace from "../assets/images/cells/cell-ruspace1.png"
+import cellUfc from "../assets/images/cells/cell-ufc1.png"
 import cellZenit from "../assets/images/cells/cell-zenit1.png"
 import icePrize from "../assets/images/cells/ice-prize1.png"
 import iceYandex from "../assets/images/cells/ice-yandex1.png"
@@ -11,7 +12,7 @@ import iceZenit from "../assets/images/cells/ice-zenit.png"
 import cellVtb from "../assets/images/cells/cell-vtb1.png"
 import cell80 from "../assets/images/cells/cell-80.png"
 
-export type PartnerKey = "zenit" | "rfc" | "khl" | "ruspace" | "vtb" | "hockey80"
+export type PartnerKey = "zenit" | "rfc" | "khl" | "ruspace" | "vtb" | "hockey80" | "ufc"
 
 const PARTNER_CELL: Record<PartnerKey, string> = {
   zenit: cellZenit,
@@ -20,11 +21,13 @@ const PARTNER_CELL: Record<PartnerKey, string> = {
   ruspace: cellRuspace,
   vtb: cellVtb,
   hockey80: cell80,
+  ufc: cellUfc,
 }
 
 function keyFromName(value: string | null | undefined): PartnerKey | null {
   const name = (value ?? "").toLowerCase().replace(/[«»"]/g, "").replace(/\s+/g, " ").trim()
   if (!name) return null
+  if (name.includes("кулаки") || /\bufc\b/.test(name)) return "ufc"
   if (name.includes("зенит") || name.includes("zenit")) return "zenit"
   if ((name.includes("кхл") || name.includes("khl")) && name.includes("клуб")) return "hockey80"
   if (name === "кхл" || name === "khl") return "khl"
@@ -46,6 +49,7 @@ const PARTNER_NAME: Record<PartnerKey, string> = {
   ruspace: "Роскосмос",
   vtb: "ВТБ",
   hockey80: "КХЛ и клубов",
+  ufc: "Кулаки (MMA, UFC, Top Dog на Кинопоиске)",
 }
 
 export function partnerLabel(day: Day) {

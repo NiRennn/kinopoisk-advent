@@ -12,6 +12,7 @@ import cellKhl from "../assets/images/cells/cell-khl1.png"
 import cellPrize from "../assets/images/cells/cell-prize1.png"
 import cellRfc from "../assets/images/cells/cell-rfc1.png"
 import cellRuspace from "../assets/images/cells/cell-ruspace1.png"
+import cellUfc from "../assets/images/cells/cell-ufc1.png"
 import cellZenit from "../assets/images/cells/cell-zenit1.png"
 import cubes123 from "../assets/images/cells/cubes-123.png"
 import iceIphone from "../assets/images/cells/ice-iphone1.png"
@@ -43,6 +44,7 @@ export const APP_PRELOAD_IMAGES: string[] = Array.from(
     cellPrize,
     cellRfc,
     cellRuspace,
+    cellUfc,
     cellZenit,
     cubes123,
     iceIphone,
