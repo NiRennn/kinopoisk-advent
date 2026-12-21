@@ -524,6 +524,7 @@ function Game() {
           joined={day.status === "joined" || day.participated}
           // title={day.prize?.title || "Клубный мерч!"}
           requiresSubscription={day.partner != null}
+          multiChannel={day.date === "2026-12-23"}
           title={day.prize?.title || "Клубный мерч!"}
           partnerName={partnerLabel(day)}
           partnerGen={day.prize?.partner_gen}

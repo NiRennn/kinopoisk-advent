@@ -7,6 +7,7 @@ import Button from "../Button/Button";
 import logo from "../../assets/icons/kinopoisk.svg";
 import iceZenit from "../../assets/images/cells/ice-zenit.png";
 import subZenit from "../../assets/images/sub-zenit.png";
+import subChannels from "../../assets/images/sub-channels.png";
 import boxZenitLogo from "../../assets/images/sub-zenit.png";
 import boxKhlLogo from "../../assets/images/box-khl-logo.png";
 import boxRfsLogo from "../../assets/images/box-rfs-logo.png";
@@ -84,6 +85,7 @@ function partnerArt(mark: PartnerKey | null, logos: Partial<Record<PartnerKey, s
 type PartnerGiftProps = {
   joined: boolean;
   requiresSubscription: boolean;
+  multiChannel: boolean;
   title: string;
   partnerName?: string | null;
   partnerGen?: string | null;
@@ -110,6 +112,7 @@ function prizePicture(title: string, image: string | null | undefined, mark: Par
 function PartnerGift({
   joined,
   requiresSubscription,
+  multiChannel,
   title,
   partnerName,
   partnerGen,
@@ -186,7 +189,7 @@ function PartnerGift({
 
   return createPortal(
     <div
-      className={`secret partner${gift && confirmed ? " secret--joined" : ""}${closing ? " secret--closing" : ""}`}
+      className={`secret partner${multiChannel && !gift ? " partner--channels" : ""}${gift && confirmed ? " secret--joined" : ""}${closing ? " secret--closing" : ""}`}
       onTransitionEnd={(event) => {
         if (
           event.target === event.currentTarget &&
@@ -202,10 +205,12 @@ function PartnerGift({
       <img className="secret__logo" src={logo} alt="Кинопоиск" />
 
       {!gift && step === "failed" && (
-        <div className="partner__alert">
+        <div className="partner__alert" role="alert">
           <img src={info} alt="" />
           <p>
-            {formatNbsp("Подписка на канал клуба-партнёра пока не найдена. Проверьте подписку и попробуйте ещё раз")}
+            {formatNbsp(multiChannel
+              ? "Вы не подписались на все каналы-партнеров повторите попытку еще раз"
+              : "Подписка на канал клуба-партнёра пока не найдена. Проверьте подписку и попробуйте ещё раз")}
           </p>
         </div>
       )}
@@ -224,7 +229,7 @@ function PartnerGift({
       {!gift && step === "checking" ? (
         <div className="partner__check">
           <img src={refresh} alt="" />
-          <h1>Проверяем подписку...</h1>
+          <h1>{multiChannel ? "Проверяем подписку…" : "Проверяем подписку..."}</h1>
         </div>
       ) : gift ? (
         <div className="secret__body">
@@ -233,7 +238,8 @@ function PartnerGift({
               className={showSecretPrize ? "partner__box" : "secret__prize"}
               src={showSecretPrize ? secretBox : prizePicture(title, image, mark)}
               alt=""
-            />            {boxLogo.src && (
+            />
+            {!multiChannel && boxLogo.src && (
               <div
                 className={`partner__badge partner__badge--${boxLogo.kind}`}
                 style={{ backgroundImage: `url("${boxLogo.src}")` }}
@@ -259,7 +265,9 @@ function PartnerGift({
         </div>
       ) : (
         <div className="secret__body">
-          {subLogo.src && (
+          {multiChannel ? (
+            <img className="partner__channels" src={subChannels} alt="" />
+          ) : subLogo.src && (
             <div
               className={`partner__mark partner__mark--${subLogo.kind}`}
               style={{ backgroundImage: `url("${subLogo.src}")` }}
@@ -267,8 +275,8 @@ function PartnerGift({
           )}
           <div className="secret__copy">
             <h1 className="secret__title">
-              Подпишитесь на канал
-              {channel && (
+              {multiChannel ? <>Подпишитесь<br />на каналы партнеров</> : "Подпишитесь на канал"}
+              {!multiChannel && channel && (
                 <>
                   <br />
                   {formatNbsp(channel)}
@@ -277,7 +285,8 @@ function PartnerGift({
             </h1>
             <p className="secret__text">
               {partnerSubscribeCopy()}
-            </p>          </div>
+            </p>
+          </div>
         </div>
       )}
 
