@@ -64,7 +64,7 @@ const BOX_LOGO: Partial<Record<PartnerKey, string>> = {
 
 const CLUB_KIND: Partial<Record<PartnerKey, string>> = {
   zenit: "футбольного клуба",
-  khl: "хоккейного клуба",
+  // khl: "хоккейного клуба",
 };
 
 function channelLine(mark: PartnerKey | null, partner: string | null | undefined) {
