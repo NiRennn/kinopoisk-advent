@@ -132,8 +132,8 @@
   }
 }
 
-body.is-desktop .partner__alert,
-[data-platform="desktop"] .partner__alert {
+body.is-desktop .partner:not(.partner--channels) .partner__alert,
+[data-platform="desktop"] .partner:not(.partner--channels) .partner__alert {
   top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + 44px);
 }
 
